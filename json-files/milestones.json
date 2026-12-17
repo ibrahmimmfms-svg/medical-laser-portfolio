@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "company": "Alghanim Healthcare",
+    "badge": "2017 – 2026",
+    "role": "Sales Manager - Derma Unit",
+    "description": "Leading commercial sales & clinical operations across Kuwait. Direct market stewardship for Candela Medical systems (GentleMax Pro, Vbeam Prima) & Sinclair Aesthetics portfolio."
+  },
+  {
+    "id": 2,
+    "company": "Amico Medical Co.",
+    "badge": "2015 – 2017",
+    "role": "Senior Sales & Product Specialist",
+    "description": "Managed regional launch & high-volume capital laser placement for Cynosure Elite+, Photomedex Excimer laser, and Scarlet Fractional Microneedle RF platforms."
+  },
+  {
+    "id": 3,
+    "company": "Central Circle Co.",
+    "badge": "Kuwait",
+    "role": "Medical Laser Sales Specialist",
+    "description": "Spearheaded commercial expansion for Alma Lasers (Soprano, Harmony XL Pro) and Atmos ENT/Surgical medical workstations throughout major private clinics and Ministry hospitals."
+  },
+  {
+    "id": 4,
+    "company": "Egyptian Import Office (EIO)",
+    "badge": "121% Award",
+    "role": "Technical Sales & Clinical Support",
+    "description": "Delivered exceptional performance achieving 121% of the annual physical physiotherapy and medical equipment revenue quotas across regional medical centers."
+  },
+  {
+    "id": 5,
+    "company": "CASBEC – Cairo University",
+    "badge": "2002 – 2003",
+    "role": "Biomedical Clinical Engineer",
+    "description": "Conducted clinical maintenance, calibration, and safety compliance for ICU and operating theatre systems at Ahmed Maher Teaching Hospital & Elsahel Teaching Hospital."
+  }
+]
