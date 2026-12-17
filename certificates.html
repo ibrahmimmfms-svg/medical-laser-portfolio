@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <!-- Document head: metadata, Tailwind CDN, Google Fonts, and stylesheet -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Certificates</title>
+
+    <!-- Tailwind CSS v4 browser runtime -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Inter font family -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="bg-[#F7F7FC] text-[#131B2E]">
+    <!-- ==================== HEADER SECTION ==================== -->
+    <!-- Displays portfolio brand identity and top-level title -->
+    <header
+      id="header"
+      class="bg-[#FAF8FF] mb-4 px-4 sm:px-6 py-4 border-b border-slate-100"
+    >
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 sm:gap-4">
+          <img
+            src="Images/Background.svg"
+            class="w-10 h-10 shrink-0"
+            alt="Background"
+          />
+          <div class="flex flex-col">
+            <h1
+              class="text-base sm:text-lg font-semibold font-sans tracking-[0.45px] leading-snug"
+            >
+              Eng. Mahmoud Saleh
+            </h1>
+            <p
+              class="text-xs sm:text-sm text-[#434655] leading-4 tracking-[0.45px]"
+            >
+              Biomedical Laser Portfolio
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="flex flex-col items-center justify-evenly">
+      <div
+        class="bg-white w-full px-5 pt-4 pb-2 flex gap-2 justify-between items-center"
+      >
+        <a
+          href="index.html"
+          class="py-1 px-2 flex items-center justify-between gap-1 text-[#004AC6] font-['Inter'] font-semibold text-[13px] leading-4.5 tracking-[0.13px] hover:italic hover:underline hover:-translate-y-1 hover:shadow-lg transition-all duration-300 cursor-pointer"
+          ><img
+            src="images-for-certificates-page/Icon.svg"
+            alt=""
+            class="w-3 h-3"
+          />
+          <span>Back to Profile</span>
+        </a>
+        <div
+          class="bg-[#E2E7FF] px-2.5 py-1 flex items-center justify-between gap-1 rounded-full text-[#006C4A] font-['Inter'] font-semibold text-[11px] leading-4 tracking-[0.44px]"
+        >
+          <span id="records-count">12 Records</span>
+        </div>
+      </div>
+      <div
+        class="pt-1 px-5 pb-4 flex flex-col gap-1 items-center justify-between"
+      >
+        <h2
+          class="font-sans font-bold text-[28px] text-[#131B2E] leading-9 tracking-[-0.7px]"
+        >
+          Certificates & Credentials
+        </h2>
+        <p
+          class="font-['Inter'] font-medium text-[15px] text-[#434655] leading-6"
+        >
+          Certificates and professional records across laser engineering,
+          clinical training, and medical technology.
+        </p>
+      </div>
+      <div
+        id="filter-tabs"
+        class="flex items-center gap-3 overflow-x-auto pb-2 no-scrollbar"
+        role="group"
+        aria-label="Filter certificates"
+      >
+        <button
+          type="button"
+          aria-pressed="true"
+          data-filter="all"
+          class="shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-slate-700 border border-slate-200/80 text-sm font-semibold hover:border-slate-300 hover:bg-slate-50 cursor-pointer hover:italic hover:-translate-y-1 hover:shadow-lg transition-all duration-300"
+        >
+          All (<span id="all-count">12</span>)
+        </button>
+
+        <button
+          type="button"
+          aria-pressed="false"
+          data-filter="original"
+          class="shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-slate-700 border border-slate-200/80 text-sm font-semibold hover:border-slate-300 hover:bg-slate-50 cursor-pointer hover:italic hover:-translate-y-1 hover:shadow-lg transition-all duration-300"
+        >
+          <img src="images-for-certificates-page/Icon2.svg" alt="" />
+          <span
+            >Image Certificates (<span id="original-records-count">4</span
+            >)</span
+          >
+        </button>
+
+        <button
+          type="button"
+          aria-pressed="false"
+          data-filter="pdf"
+          class="shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-slate-700 border border-slate-200/80 text-sm font-semibold hover:border-slate-300 hover:bg-slate-50 cursor-pointer hover:italic hover:-translate-y-1 hover:shadow-lg transition-all duration-300"
+        >
+          <img src="images-for-certificates-page/Icon3.svg" alt="" />
+          <span>PDF Docs (<span id="pdf-records-count">8</span>)</span>
+        </button>
+      </div>
+      <template id="certificate-card-template">
+        <article class="bg-white rounded-lg shadow-md flex flex-col">
+          <div
+            class="relative bg-[#F2F3FF] overflow-hidden flex justify-center"
+          >
+            <img
+              data-card-background
+              src="images-for-certificates-page/Cards-that-have-image-for-background/Cards/Background.svg"
+              alt="Certificate"
+              class="w-full h-auto rounded-lg"
+            />
+            <div
+              class="absolute py-1 px-2.5 flex justify-between items-center gap-1 top-0 left-0 mt-3 ml-3 bg-white"
+            >
+              <img
+                data-category-icon
+                src="images-for-certificates-page/Cards-that-have-image-for-background/Containers-for-background-of-cards/Container.svg"
+                alt=""
+                class="w-4 h-4"
+              />
+              <span
+                data-category
+                class="font-['Inter'] font-medium text-[11px] text-[#131B2E] leading-4 tracking-[0.44px]"
+                >Postgraduate Diploma</span
+              >
+            </div>
+          </div>
+          <div class="p-4 flex flex-col justify-between gap-1">
+            <div class="flex justify-between items-start gap-2">
+              <h3
+                data-title
+                class="font-sans font-semibold text-[18px] text-[#131B2E]"
+              >
+                Diploma in Engineering Applications of Lasers
+              </h3>
+              <div
+                class="bg-[#82F5C1] flex items-center gap-1 w-fit px-2.5 py-1 shrink-0 rounded-full top-0 right-0"
+              >
+                <img
+                  data-badge-icon
+                  src="images-for-certificates-page/Cards-that-have-image-for-background/Containers-for-badges-of-cards/Container.svg"
+                  alt=""
+                  class="w-4 h-4"
+                />
+                <span data-badge class="whitespace-nowrap"> Grade B+ </span>
+              </div>
+            </div>
+            <b
+              data-institution
+              class="font-['Inter'] font-normal text-[13px] text-[#434655] leading-5 tracking-[0.06px]"
+              >National Institute of Laser Enhanced Sciences (NILES) • Cairo
+              University</b
+            >
+          </div>
+          <div class="flex gap-1 justify-between items-center px-4">
+            <div class="flex items-center justify-between gap-1">
+              <img
+                data-date-icon
+                src="images-for-certificates-page/Cards-that-have-image-for-background/Containers-for-date-of-cards/Container.svg"
+                alt=""
+                class="w-3 h-3"
+              />
+              <span
+                data-date
+                class="font-['Inter'] font-semibold text-[11px] text-[#434655] leading-4 tracking-[0.44px]"
+                >Conferred: Jan 2009</span
+              >
+            </div>
+            <div class="flex items-center justify-between gap-1">
+              <img
+                data-credential-icon
+                src="images-for-certificates-page/Cards-that-have-image-for-background/Containers-for-date-of-cards2/Container.svg"
+                alt=""
+                class="w-3 h-3"
+              />
+              <span
+                data-credential
+                class="font-['Inter'] font-semibold text-[11px] text-[#434655] leading-4 tracking-[0.44px]"
+                >University Seal</span
+              >
+            </div>
+          </div>
+          <div class="pt-2 pb-4 px-2 flex items-center justify-between gap-2">
+            <a
+              data-view-link
+              href="Certificates/photos/niles-laser-diploma.jpeg"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-2 px-4 flex items-center justify-between gap-1.5 bg-[#004AC6] rounded-xl cursor-pointer hover:italic hover:-translate-y-1 hover:shadow-lg transition-all duration-300 hover:underline"
+            >
+              <img
+                data-view-icon
+                src="images-for-certificates-page/Cards-that-have-image-for-background/Containers-for-view-button/Icon.svg"
+                alt=""
+                class="w-4 h-4"
+              />
+              <span
+                data-view-label
+                class="font-['Inter'] font-semibold text-[#FFFFFF] text-[13px] leading-5 tracking-[0.13px]"
+                >View Certificate</span
+              >
+            </a>
+            <a
+              data-download-link
+              href="Certificates/photos/niles-laser-diploma.jpeg"
+              download
+              class="py-2 px-8 flex items-center justify-between gap-1.5 bg-[#EAEDFF] rounded-xl cursor-pointer hover:italic hover:-translate-y-1 hover:shadow-lg transition-all duration-300 hover:underline"
+            >
+              <img
+                data-download-icon
+                src="Images/Icon.svg"
+                alt=""
+                class="w-2.5 h-2.5 brightness-0"
+              />
+              <span
+                data-download-label
+                class="font-['Inter'] font-semibold text-[13px] leading-5 tracking-[0.13px]"
+                >Download</span
+              >
+            </a>
+          </div>
+        </article>
+      </template>
+      <template id="pdf-certificate-card-template">
+        <article class="bg-white rounded-2xl shadow-md overflow-hidden flex flex-col min-h-120">
+          <div class="relative bg-[#E3E7FF] min-h-63.5 px-4 pt-4 pb-6 flex flex-col justify-between">
+            <div class="flex items-center gap-2 w-fit rounded-lg bg-white py-1 px-2.5">
+              <img data-category-icon src="" alt="" class="w-4 h-4" />
+              <span
+                data-category
+                class="font-['Inter'] font-medium text-[12px] text-[#131B2E] leading-4 tracking-[0.3px]"
+              ></span>
+            </div>
+            <div class="flex flex-col items-center gap-3 text-center">
+              <div class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center">
+                <img data-card-icon src="" alt="" class="w-8 h-8" />
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <h3
+                  data-title
+                  class="font-sans font-semibold text-[20px] text-[#131B2E] leading-6"
+                ></h3>
+                <p
+                  data-subtitle
+                  class="font-['Inter'] font-medium text-[13px] text-[#434655] leading-5 tracking-[0.15px]"
+                ></p>
+              </div>
+            </div>
+            <a
+              data-quick-view-link
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+              class="absolute right-3 bottom-3 flex items-center gap-1 rounded-md bg-[#434B61] py-1.5 px-2.5 text-[12px] font-['Inter'] font-medium text-white"
+            >
+              <img data-quick-view-icon src="" alt="" class="w-3 h-3 brightness-0 invert" />
+              <span data-quick-view-label>View PDF</span>
+            </a>
+          </div>
+          <div class="p-5 flex flex-col gap-3 grow">
+            <div class="flex items-start justify-between gap-2">
+              <h4
+                data-qualification
+                class="font-sans font-medium text-[20px] text-[#131B2E] leading-7"
+              ></h4>
+              <div
+                data-badge-container
+                class="flex items-center gap-1 w-fit px-2.5 py-1 shrink-0 rounded-full"
+              >
+                <img data-badge-icon src="" alt="" class="w-4 h-4" />
+                <span
+                  data-badge
+                  class="font-['Inter'] font-semibold text-[12px] text-[#006C4A] whitespace-nowrap"
+                ></span>
+              </div>
+            </div>
+            <p
+              data-institution
+              class="font-['Inter'] font-normal text-[14px] text-[#434655] leading-5"
+            ></p>
+            <div class="flex flex-wrap gap-x-3 gap-y-2 justify-between items-center">
+              <div class="flex items-center gap-1 min-w-0">
+                <img data-detail-left-icon src="" alt="" class="w-3.5 h-3.5 shrink-0" />
+                <span
+                  data-detail-left
+                  class="font-['Inter'] font-semibold text-[12px] text-[#434655] leading-4 tracking-[0.1px]"
+                ></span>
+              </div>
+              <div class="flex items-center gap-1 min-w-0">
+                <img data-detail-right-icon src="" alt="" class="w-3.5 h-3.5 shrink-0" />
+                <span
+                  data-detail-right
+                  class="font-['Inter'] font-semibold text-[12px] text-[#434655] leading-4 tracking-[0.1px]"
+                ></span>
+              </div>
+            </div>
+          </div>
+          <div class="pt-0 pb-4 px-5 grid grid-cols-2 gap-2">
+            <a
+              data-view-link
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-2.5 px-3 flex items-center justify-center gap-1.5 bg-[#004AC6] rounded-xl cursor-pointer hover:-translate-y-1 hover:shadow-lg transition-all duration-300"
+            >
+              <img data-view-icon src="" alt="" class="w-4 h-4 brightness-0 invert" />
+              <span
+                data-view-label
+                class="font-['Inter'] font-semibold text-[#FFFFFF] text-[14px] leading-5"
+              ></span>
+            </a>
+            <a
+              data-download-link
+              href="#"
+              download
+              class="py-2.5 px-3 flex items-center justify-center gap-1.5 bg-[#EAEDFF] rounded-xl cursor-pointer hover:-translate-y-1 hover:shadow-lg transition-all duration-300"
+            >
+              <img data-download-icon src="" alt="" class="w-4 h-4 brightness-0" />
+              <span
+                data-download-label
+                class="font-['Inter'] font-semibold text-[14px] leading-5"
+              ></span>
+            </a>
+          </div>
+        </article>
+      </template>
+      <section
+        id="certificates-grid"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 px-5 py-4 w-full max-w-7xl"
+      ></section>
+    </main>
+    <script type="module" src="js-files/certificate-cards.js"></script>
+    <script type="module" src="js-files/certificate-pdf-cards.js"></script>
+  </body>
+</html>
